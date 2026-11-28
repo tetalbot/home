@@ -93,9 +93,9 @@ th{background:var(--surface);font-weight:600}
   <td>Retained for service monitoring</td>
 </tr>
 <tr>
-  <td>Operator diagnostics</td>
-  <td>Aggregate server list, per-server channel activity summaries, member growth metrics and runtime statistics, accessible only to the bot operator for security and operational purposes</td>
-  <td>Rolling window; not permanently archived per server</td>
+  <td>Operator diagnostics and integrity records</td>
+  <td>Information available to the operator through restricted, read-only diagnostic tools. Depending on the report, this may include the servers Tetal is in; server, channel and role counts; aggregate channel activity; retained database record counts and database size; member and moderation statistics; moderation leaderboards; member join/leave and growth history; automation statistics; AI request and token-usage statistics; runtime events and system status; registered capability information; and the result of configured software/database integrity checks. Historical records are limited to the metadata described here and the applicable retention periods.</td>
+  <td>Rolling or event-based retention as applicable; not all reports are permanently archived</td>
 </tr>
 <tr>
   <td>Technical logs</td>
@@ -134,8 +134,9 @@ th{background:var(--surface);font-weight:600}
 <p>When a staff member asks Tetal to inspect a URL, the bot fetches the public page (up to 512 KB, using the user agent <span class="chip">TetalBot-LinkInspector/1.0</span>). No authentication is used and private or internal addresses are blocked. A short text excerpt may be sent to Gemini and, if staff choose to save it, stored as investigation evidence. The inspected site will see a request originating from our server infrastructure.</p>
 
 <h2>6. Operator access and oversight</h2>
-<p>The Tetal operator (Tritrax) has access to owner-level diagnostic tools for the following purposes only: monitoring service health, debugging issues, detecting and responding to abuse, and ensuring compliance with our Terms and Discord's policies. This includes the ability to view which servers the bot is in, aggregate usage statistics per server, channel activity summaries and growth metrics.</p>
-<p>This access is strictly operational. Diagnostic data is never sold or shared with third parties. If you do not want this access, you can remove Tetal from your server at any time.</p>
+<p>The Tetal operator (Tritrax) has access to restricted, owner-only diagnostic tools. These tools are read-only and are used for service monitoring, debugging, investigating operational problems or abuse, and checking compliance and system integrity. Depending on the report requested, they can provide information about the servers Tetal is in; server overviews; aggregate channel activity; retained database record counts and database size; member and moderation statistics; moderation leaderboards; channel activity trends; member growth and join/leave history; automation statistics; AI request and token-usage statistics; runtime history and system status; registered capabilities; and configured software/database integrity-check results.</p>
+<p>These diagnostic tools do not grant the operator the ability to perform moderation actions through the reporting interface, change server settings, or access users' private Discord accounts. They are not a general-purpose interface for reading private conversations. Reports may use live Discord server metadata, aggregate statistics and retained database records; database counts describe records still retained at the time of the report, not lifetime totals. Some reports may be incomplete where a data source is unavailable or historical collection did not cover the full period.</p>
+<p>Access is restricted to the operator and used for the operational purposes described above. Diagnostic data is not sold. Service providers may process relevant data as described in section 7. If you do not want Tetal to process your server's data, you can remove Tetal from your server and submit a deletion request as described in section 9.</p>
 
 <h2>7. Who else can see your data</h2>
 <ul>
