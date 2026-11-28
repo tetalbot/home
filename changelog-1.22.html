@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10131a">
+<meta name="description" content="Detailed TetalBot 1.22 Beta development changelog.">
+<link rel="canonical" href="https://tetalbot.com/changelog-1.22.html">
+<title>TetalBot — Version 1.22 Beta Changelog</title>
+<style>
+:root{color-scheme:dark;--bg:#10131a;--panel:#171c26;--text:#eef2f8;--muted:#a4afc0;--accent:#8caeff;--border:#2b3546}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.wrap{width:min(900px,calc(100% - 40px));margin:0 auto}header{padding:48px 0 28px}h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;letter-spacing:-.04em;margin:0 0 10px}h2{font-size:1.25rem;margin:32px 0 10px}p,.meta{color:var(--muted)}.meta{font-size:.92rem}main{padding-bottom:60px}section{margin:16px 0;padding:24px;border:1px solid var(--border);border-radius:16px;background:var(--panel)}ul{padding-left:22px;color:var(--muted)}li{padding:3px 0}li::marker{color:var(--accent)}a{color:var(--accent)}.nav{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:24px}.nav a{text-decoration:none}footer{padding:0 0 30px;text-align:center;color:#788497;font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="wrap">
+<nav class="nav"><a href="/">← TetalBot home</a><a href="/tos.html">Terms of Service</a><a href="/privacy.html">Privacy Policy</a></nav>
+<h1>Version 1.22 Beta</h1>
+<p class="meta">28 November 2026 · Build f6cc09du131</p>
+<p>Detailed development changelog covering changes since Version 1.21 Beta, dated 2 November 2026 (Build f6cc09d).</p>
+</header>
+<main class="wrap">
+<section>
+<h2>Agent and automation system</h2>
+<ul>
+<li>Expanded the automation system around a central event registry, allowing supported triggers and their conditions to be registered and validated dynamically.</li>
+<li>Added a shared event bus for routing Discord events to registered automation handlers.</li>
+<li>Added support for message-edit and attachment-upload events in the automation event system.</li>
+<li>Expanded supported automation triggers to include member joins and leaves, messages and edits, attachment uploads, reactions, voice-channel joins and leaves, role assignments and removals, scheduled events, and automation completion events.</li>
+<li>Improved generation and validation of persistent automation rules using registered capabilities and supported event definitions.</li>
+<li>Improved compatibility with different AI-generated automation action formats, normalising valid action definitions without inventing missing actions.</li>
+<li>Improved automation condition validation, including channel, role, attachment, filename, content-type and message-content conditions.</li>
+<li>Improved resolution of automation rules by name or ID, including ambiguity checks.</li>
+<li>Added safeguards against automatically assigning or removing privileged, managed or integration roles.</li>
+<li>Improved handling of automation failures and recovery from temporary Gemini API errors.</li>
+<li>Added clearer reporting for malformed automation actions and unsupported configurations.</li>
+<li>Improved separation between new requests and stale conversation context so previous tasks do not affect new instructions.</li>
+</ul>
+<h2>Image moderation and attachment automations</h2>
+<ul>
+<li>Added image-based moderation support for eligible attachment-triggered automations.</li>
+<li>Connected image inspection to the automation system so supported rules can evaluate uploaded images.</li>
+<li>Added support for inspecting image evidence and including it in staff alerts.</li>
+<li>Improved staff notifications so relevant triggering images can be attached directly to the alert, including both inspected images where applicable.</li>
+<li>Added image-based gambling detection rules, including more explicit indicators.</li>
+<li>Added a deterministic planning path for supported image-moderation rules, reducing dependence on AI-generated automation drafts for those specific workflows.</li>
+<li>Added safeguards requiring an image-backed staff alert before eligible automated cleanup can proceed.</li>
+<li>Restricted recent-member message cleanup to the intended image-moderation workflow.</li>
+<li>Improved task-context persistence and isolation for attachment-triggered automations.</li>
+<li>Added limits to recent-message scans to prevent unnecessarily broad or unbounded cleanup operations.</li>
+<li>Improved risk classification for automated message cleanup.</li>
+</ul>
+<h2>Server-wide automation and cleanup</h2>
+<ul>
+<li>Added support for requesting cleanup across a server rather than limiting cleanup to a single channel.</li>
+<li>Added configurable cleanup scope and improved normalisation of cleanup requests.</li>
+<li>Expanded server-wide cleanup coverage to include recently archived threads.</li>
+<li>Improved validation of server-wide cleanup proposals before execution.</li>
+<li>Added permission preflight checks across the full cleanup scope, covering both the requesting staff member and the bot.</li>
+<li>Improved checks for the permissions of the person requesting an automation.</li>
+<li>Improved validation of automation actions and supported trigger events against current registered capabilities.</li>
+<li>Added clearer handling of missing staff destinations and incomplete cleanup requests.</li>
+<li>Restricted deterministic fallback behaviour to fully specified workflows, preventing incomplete requests from being interpreted as executable instructions.</li>
+<li>Improved Discord channel mentions in automation notifications and execution feedback.</li>
+</ul>
+<h2>Message deletion and moderation reliability</h2>
+<ul>
+<li>Fixed message deletion compatibility with the supported Discord.py API.</li>
+<li>Improved channel resolution when deleting messages found through message search.</li>
+<li>Preserved original message and channel references through the deletion confirmation process.</li>
+<li>Improved deletion diagnostics to identify failures at the individual-message level.</li>
+<li>Improved error reporting when Discord rejects a deletion request or a message cannot be resolved.</li>
+<li>Removed an unsupported deletion parameter that could cause automation message deletion to fail.</li>
+<li>Expanded regression coverage for search-backed deletion evidence and message deletion behaviour.</li>
+</ul>
+<h2>Owner-level intelligence and diagnostics</h2>
+<ul>
+<li>Added dedicated owner-level, read-only intelligence capabilities.</li>
+<li>Expanded operational reporting using registered tools and available runtime and database information.</li>
+<li>Added reporting for the servers the bot is currently in; server overviews and activity; retained database record counts and database size; member and moderation statistics; moderation leaderboards; channel activity and trends; server growth and member join/leave history; automation statistics; AI usage statistics; runtime history and system status; registered bot capabilities; and operational integrity status.</li>
+<li>Added persistent historical metadata for member joins and leaves, server snapshots and runtime events.</li>
+<li>Added database migration support for the new historical records.</li>
+<li>Improved reporting instructions so live Discord data is distinguished from retained database records and incomplete data is not presented as complete.</li>
+<li>Kept owner intelligence read-only: these reporting capabilities do not bypass normal Discord moderation permissions or confirmation requirements.</li>
+</ul>
+<h2>Privacy and data handling improvements</h2>
+<ul>
+<li>Improved handling of uploaded image attachment metadata.</li>
+<li>Changed applicable image-processing paths so attachment metadata remains transient instead of being persisted unnecessarily in automation history.</li>
+<li>Clarified how transient image information is handled during moderation and automation workflows.</li>
+<li>Updated bot privacy-related documentation to better describe image evidence and attachment handling.</li>
+</ul>
+<h2>Infrastructure, database and deployment</h2>
+<ul>
+<li>Added and updated deployment documentation for the FadeHosting runtime.</li>
+<li>Updated database migration scripts and deployment instructions.</li>
+<li>Improved database environment configuration and migration handling.</li>
+<li>Added the owner-intelligence database migration and its associated historical tables.</li>
+<li>Updated package discovery configuration for deployment compatibility.</li>
+<li>Updated runtime documentation and project maintenance notes.</li>
+<li>Continued using signed ownership manifests for protected project files.</li>
+</ul>
+<h2>Website and domain</h2>
+<ul>
+<li>Acquired and configured <strong>tetalbot.com</strong> as the primary website domain.</li>
+<li>Updated the website's canonical URL to <a href="https://tetalbot.com/">https://tetalbot.com/</a>.</li>
+<li>Configured the GitHub Pages custom domain and updated the website domain configuration.</li>
+</ul>
+<h2>Terms of Service update</h2>
+<p>The Terms of Service were revised to better reflect TetalBot's current functionality and operating requirements. Changes include clarification of the operator and support contact; the Administrator permission requirement and why it is needed; supported moderation, server-management and automation functionality; human confirmation, automated actions and restricted high-risk actions; AI limitations and staff responsibility; acceptable-use requirements; data responsibilities; suspension and deletion procedures; and intellectual-property, liability and governing-law sections.</p>
+<p><a href="/tos.html">Read the updated Terms of Service</a>.</p>
+<h2>Privacy Policy update</h2>
+<p>The Privacy Policy was revised to provide clearer information about the data TetalBot processes and the services involved. Changes include updated operator and contact information; data categories and retention periods; server, member, message, moderation and automation data; AI processing through Google's Gemini API; image and attachment handling; hosting and database-provider disclosures; operator access and diagnostic tools; automated decision-making and security; data deletion and user rights; and the use of Discord data for AI model training.</p>
+<p><a href="/privacy.html">Read the updated Privacy Policy</a>.</p>
+<h2>Contact and support</h2>
+<p>Website: <a href="https://tetalbot.com/">tetalbot.com</a><br>Support and privacy: <a href="mailto:team@tetalbot.com">team@tetalbot.com</a><br>Support server: <a href="https://discord.gg/5PGx39JyYt">discord.gg/5PGx39JyYt</a></p>
+</section>
+</main>
+<footer class="wrap">TetalBot · Made by Tritrax</footer>
+</body>
+</html>
