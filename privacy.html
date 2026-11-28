@@ -1,97 +1,182 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tetal Privacy Policy</title>
+<title>Tetal — Privacy Policy</title>
 <style>
-:root{--fg:#1a1a1a;--bg:#fff;--mute:#5c6370;--link:#2f5fd0;--line:#d9dce1}
-@media(prefers-color-scheme:dark){:root{--fg:#e6e6e6;--bg:#16171a;--mute:#9aa0aa;--link:#8ab4ff;--line:#2e3036}}
-body{font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif;max-width:760px;margin:0 auto;padding:2rem 1rem 4rem;color:var(--fg);background:var(--bg)}
-h1{margin-bottom:.2rem}h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
-a{color:var(--link)}nav{margin-bottom:1.5rem}.mute{color:var(--mute)}
-table{border-collapse:collapse;width:100%;font-size:.93rem;display:block;overflow-x:auto}
-td,th{border:1px solid var(--line);padding:.45rem .6rem;text-align:left;vertical-align:top}
+:root{--fg:#1a1a1a;--bg:#fff;--mute:#5c6370;--accent:#2f5fd0;--line:#d9dce1;--surface:#f7f8fa}
+@media(prefers-color-scheme:dark){:root{--fg:#e6e6e6;--bg:#16171a;--mute:#9aa0aa;--accent:#8ab4ff;--line:#2e3036;--surface:#1e2027}}
+*{box-sizing:border-box}
+body{font:16px/1.7 system-ui,-apple-system,Segoe UI,sans-serif;max-width:800px;margin:0 auto;padding:2rem 1.25rem 5rem;color:var(--fg);background:var(--bg)}
+h1{font-size:1.9rem;margin-bottom:.25rem}
+h2{font-size:1.1rem;margin-top:2.4rem;padding-bottom:.35rem;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+h3{font-size:1rem;margin-top:1.4rem;margin-bottom:.3rem}
+a{color:var(--accent)}
+nav{display:flex;gap:1.5rem;margin-bottom:2rem;font-size:.93rem}
+.mute{color:var(--mute);font-size:.93rem}
+.chip{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:.1rem .45rem;font-size:.85rem;font-family:monospace}
+ul{padding-left:1.4rem}
+ul li{margin-bottom:.3rem}
+.notice{background:var(--surface);border-left:3px solid var(--accent);padding:.75rem 1rem;margin:1.2rem 0;font-size:.95rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;display:block;overflow-x:auto;margin:1rem 0}
+td,th{border:1px solid var(--line);padding:.5rem .7rem;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600}
 </style>
 </head>
 <body>
-<nav><a href="tos.html">Terms of Service</a> · <a href="privacy.html">Privacy Policy</a></nav>
-<h1>Tetal Privacy Policy</h1>
-<p class="mute">Last updated: November 18, 2026</p>
 
-<p>Tetal (“the bot”, “we”, “us”) is an AI-assisted Discord moderation bot made and operated by Tritrax. This policy explains what the bot collects, why, how long it keeps it, who it is shared with, and what control you have. It applies to the bot and to this website.</p>
+<nav>
+  <a href="/tos.html">Terms of Service</a>
+  <a href="/privacy.html">Privacy Policy</a>
+</nav>
 
-<h2>1. Who is responsible</h2>
-<p>Tritrax operates the bot. When a server adds Tetal, the server’s owners and staff decide how it is used on their members. In data protection terms, the server is mainly responsible for deciding to use a moderation bot, and we process the data on its behalf to run the service. Contact details are in section 12.</p>
+<h1>Privacy Policy</h1>
+<p class="mute">Effective: 28 November 2026 &nbsp;·&nbsp; Operator: Tritrax, operator of Tetal</p>
 
-<h2>2. What the bot collects</h2>
-<p>Tetal only works inside servers. It does not read your direct messages with other people. It ignores messages written by bots. In servers where it is present it stores the following in its database:</p>
+<div class="notice">This policy explains what data Tetal collects, why, how long it keeps it, who can see it, and what rights you have. It applies to the Tetal Discord bot and to this website.</div>
+
+<h2>1. Who is responsible for your data</h2>
+<p>Tritrax operates this service. Contact: <a href="mailto:team@tetalbot.com">team@tetalbot.com</a>.</p>
+
+<h3>GDPR roles</h3>
+<p>When a server adds Tetal, the server's owner decides to use a moderation bot and determines moderation purposes — in GDPR terms they are the <strong>controller</strong> for moderation data, and we act as their <strong>processor</strong>. For data we collect to operate, secure and improve the service independently — such as operator-level diagnostics, usage statistics and abuse monitoring — we act as an independent controller. If you are a server owner and need a formal Data Processing Agreement, contact us at <a href="mailto:team@tetalbot.com">team@tetalbot.com</a>.</p>
+
+<h2>2. What data Tetal collects</h2>
+<p>Tetal only operates inside servers where it has been installed. It does not read direct messages between users. It ignores messages from other bots by default.</p>
+
 <table>
-<tr><th>Data</th><th>Details</th></tr>
-<tr><td>Server and channel info</td><td>Server name and ID, channel names, IDs, types and categories.</td></tr>
-<tr><td>Member info</td><td>Your Discord user ID and the display name you use in that server.</td></tr>
-<tr><td>Message content</td><td>The text of messages sent in channels the bot can see (cut off at 4,000 characters), who sent them, when, whether they were edited, and which message they replied to. Channels a server excludes are not stored.</td></tr>
-<tr><td>Attachments and links</td><td>For attachments: file name, type, size and the file address with query parameters removed. For links: the web address found in the message. We do not store the attachment files themselves.</td></tr>
-<tr><td>Conversations with the bot</td><td>The last 20 exchanges between a staff member and the bot, per server and channel, used so the bot follows the thread of a request.</td></tr>
-<tr><td>Moderation records</td><td>Pending and completed proposed actions, who requested and confirmed them, who they targeted, the reason if given, and the result. Plus moderation cases (warnings, mutes, kicks, bans) and any investigations and evidence excerpts staff choose to save.</td></tr>
-<tr><td>Server settings</td><td>Setup choices such as rules, logs and staff channels, retention period, excluded channels and which low-risk actions may run automatically.</td></tr>
-<tr><td>Usage counts</td><td>How many AI requests were made and how many tokens they used. This does not include message content.</td></tr>
+<tr><th>Data</th><th>What is stored</th><th>Default retention</th></tr>
+<tr>
+  <td>Server and channel info</td>
+  <td>Server name and ID, channel names, IDs, types and categories</td>
+  <td>While the bot is in the server</td>
+</tr>
+<tr>
+  <td>Member info</td>
+  <td>Discord user ID and display name used in that server</td>
+  <td>As long as moderation records reference the member</td>
+</tr>
+<tr>
+  <td>Message content</td>
+  <td>Text of messages in channels the bot can see (capped at 4,000 characters), author, timestamp, edit status and reply references. Excluded channels are not stored.</td>
+  <td>90 days (configurable 1–3,650 days). Deleted Discord messages are blanked immediately.</td>
+</tr>
+<tr>
+  <td>Attachments and links</td>
+  <td>File name, type and size; URL with query parameters stripped. The files themselves are not stored.</td>
+  <td>Same as message content</td>
+</tr>
+<tr>
+  <td>Bot conversations</td>
+  <td>The last 20 exchanges between a staff member and the bot, per server and channel</td>
+  <td>Deleted automatically after 2 hours</td>
+</tr>
+<tr>
+  <td>Moderation records</td>
+  <td>Warnings, mutes, kicks and bans: who requested, who confirmed, who was targeted, reason and outcome. Pending proposals and investigation notes if saved by staff.</td>
+  <td>Until the server requests deletion</td>
+</tr>
+<tr>
+  <td>Automation rules and executions</td>
+  <td>Rule configuration, trigger history, execution results and any errors</td>
+  <td>Until the rule is deleted or the server requests deletion</td>
+</tr>
+<tr>
+  <td>Server settings</td>
+  <td>Configured log channels, staff channels, retention periods, excluded channels and auto-execute permissions</td>
+  <td>While the bot is in the server</td>
+</tr>
+<tr>
+  <td>Usage statistics</td>
+  <td>Count of AI requests and token usage per server. No message content is included.</td>
+  <td>Retained for service monitoring</td>
+</tr>
+<tr>
+  <td>Operator diagnostics</td>
+  <td>Aggregate server list, per-server channel activity summaries, member growth metrics and runtime statistics, accessible only to the bot operator for security and operational purposes</td>
+  <td>Rolling window; not permanently archived per server</td>
+</tr>
+<tr>
+  <td>Technical logs</td>
+  <td>A rolling in-memory log (approximately 500 lines) used for debugging. Lost on restart.</td>
+  <td>Until restart or overwritten</td>
+</tr>
 </table>
-<p>Stored messages are indexed so staff can ask things like “find the messages about X” and so the bot has context when a moderator mentions it. A server can also run a backfill, which stores recent history from a chosen channel, including messages sent before the bot was added.</p>
 
-<h2>3. Why we use it</h2>
-<p>To understand moderator requests, show relevant context, carry out confirmed moderation actions, keep an audit trail of who did what, notify affected members, keep the service secure, and fix bugs. We do not use it for advertising or profiling.</p>
+<p>A server administrator can run a <span class="chip">context_backfill</span> operation which stores recent message history from a chosen channel, including messages sent before the bot was added.</p>
+
+<h2>3. Why we process this data</h2>
+<ul>
+  <li>To interpret staff instructions and prepare moderation proposals</li>
+  <li>To carry out confirmed or automated moderation actions via the Discord API</li>
+  <li>To maintain an auditable record of moderation activity</li>
+  <li>To notify members affected by a moderation action</li>
+  <li>To run event-driven automations configured by server staff</li>
+  <li>To detect and prevent abuse of the service</li>
+  <li>To monitor service health, diagnose bugs and improve reliability</li>
+</ul>
+<p>We do not use your data for advertising, profiling or any purpose unrelated to the operation of Tetal.</p>
 
 <h2>4. AI processing and training</h2>
-<p>When a moderator mentions the bot, the request, relevant recent messages, staff and rules context, and any relevant images are sent to Google’s Gemini API so the model can work out what is being asked. The model only proposes actions. A person confirms them in Discord unless the server has chosen to auto-run specific low-risk actions.</p>
-<p><strong>We do not use your messages, images or any other data to train or fine-tune any AI model, and we do not sell it.</strong> We use Gemini on Google’s paid API tier, where Google states it does not use prompts or responses to improve its products. Google may log prompts and responses for a limited time to detect abuse and meet legal duties. Google’s terms apply to that processing.</p>
-
-<h2>5. Links</h2>
-<p>If a moderator asks the bot to check a link, the bot fetches the public page (up to 512 KB, no logins, no private or internal addresses) with the user agent “TetalBot-LinkInspector/1.0”. A short text excerpt may be sent to Gemini and, if staff save it, stored as evidence. The site you inspect will see a request from our server.</p>
-
-<h2>6. How long we keep data</h2>
+<p>When a staff member sends Tetal an instruction, the following may be transmitted to Google's Gemini API to interpret the request:</p>
 <ul>
-<li><strong>Stored messages:</strong> 90 days by default. Server admins can set 1 to 3,650 days with <code>/context_settings</code>. Expired messages are deleted by a daily cleanup.</li>
-<li><strong>Deleted messages:</strong> when a message is deleted in Discord, the bot blanks its stored text and removes its attachment and link records.</li>
-<li><strong>Bot conversations:</strong> automatically deleted after 2 hours.</li>
-<li><strong>Moderation cases, investigations and settings:</strong> kept as the server’s records until the server asks us to delete them.</li>
-<li><strong>Usage counts:</strong> kept for accounting, with no message content.</li>
-<li><strong>Technical logs:</strong> a short rolling log (about 500 lines) is held in memory for troubleshooting and is lost on restart.</li>
+  <li>The staff member's message text</li>
+  <li>Recent message context from the channel (excerpts, not full history)</li>
+  <li>Server rules and configuration context</li>
+  <li>Images or attachments referenced in the request</li>
+  <li>Relevant member information (display name, roles)</li>
 </ul>
+<p><strong>We do not use Discord message content or any other data processed by Tetal to train, fine-tune or improve any AI model.</strong> In accordance with Discord's Developer Policy (Rule 21), message content obtained through the Discord API is never used for model training purposes.</p>
+<p>We use Google's Gemini API to process these requests. Google's handling and retention of prompts and responses are governed by the terms applicable to our API account and may include limited retention for abuse detection and legal compliance. We do not use Tetal data to train or fine-tune models. Google's own <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener">Gemini API Terms</a> govern that processing.</p>
 
-<h2>7. Who sees it</h2>
+<h2>5. Link inspection</h2>
+<p>When a staff member asks Tetal to inspect a URL, the bot fetches the public page (up to 512 KB, using the user agent <span class="chip">TetalBot-LinkInspector/1.0</span>). No authentication is used and private or internal addresses are blocked. A short text excerpt may be sent to Gemini and, if staff choose to save it, stored as investigation evidence. The inspected site will see a request originating from our server infrastructure.</p>
+
+<h2>6. Operator access and oversight</h2>
+<p>The Tetal operator (Tritrax) has access to owner-level diagnostic tools for the following purposes only: monitoring service health, debugging issues, detecting and responding to abuse, and ensuring compliance with our Terms and Discord's policies. This includes the ability to view which servers the bot is in, aggregate usage statistics per server, channel activity summaries and growth metrics.</p>
+<p>This access is strictly operational. Diagnostic data is never sold or shared with third parties. If you do not want this access, you can remove Tetal from your server at any time.</p>
+
+<h2>7. Who else can see your data</h2>
 <ul>
-<li>Staff of the server the data belongs to, through the bot’s responses and the server’s log channel.</li>
-<li>Members who are the target of an action, who may receive a direct message saying what happened.</li>
-<li>Our service providers: Google (Gemini API) and our database and hosting providers. They process data only to provide those services.</li>
-<li>Authorities, if the law requires it or to protect safety.</li>
+  <li><strong>Your server's staff</strong> — through Tetal's responses and your configured log channel</li>
+  <li><strong>Members targeted by a moderation action</strong> — who may receive a DM describing what action was taken and why</li>
+  <li><strong>Google</strong> — as described in section 4 above, for AI request processing</li>
+  <li><strong>Our database and hosting provider</strong> — Neon (PostgreSQL), which processes data only to store it on our behalf. The hosting region and any applicable international-transfer safeguards are determined by the provider's current service configuration and terms.</li>
+  <li><strong>FadeHosting</strong> — our hosting environment for the bot runtime</li>
+  <li><strong>Authorities</strong> — if required by law or to protect the safety of users</li>
 </ul>
+<p>Data from one server is kept isolated from other servers in all user-facing features. We never sell personal data.</p>
 
-<p><strong>The bot operator (Tritrax)</strong> has access to owner-level diagnostic and operational tools for monitoring bot health, debugging issues, preventing abuse, investigating reports, and ensuring the service runs correctly. These tools include the ability to view which Discord servers Tetal has joined, server-level overviews, aggregate usage statistics, channel activity summaries, moderation and automation statistics, and server growth metrics. Access is restricted to the bot operator and is intended for operational, security, and service-maintenance purposes.</p>
+<h2>8. Automated decision-making</h2>
+<p>Gemini interprets instructions and prepares proposed actions. It does not autonomously take actions. Execution is governed by Tetal's permission checks, risk classification and confirmation requirements. Where a server has configured automation rules, certain low-risk actions may execute without individual human confirmation per event — for example, sending a welcome message when a member joins. High-risk actions such as bans are permanently blocked from automated execution and always require manual staff confirmation.</p>
+<p>If you are a server member and believe an automated action was taken against you in error, contact the server's staff or reach us at <a href="mailto:team@tetalbot.com">team@tetalbot.com</a>.</p>
 
-<p>Owner-level access does not make server data publicly available. Information is not sold or disclosed to unrelated third parties. Our database and hosting providers may process data as described above to operate the service.</p>
-
-<p>Data from one server is kept separate from other servers in all user-facing features. We never sell personal data. If a server does not want Tetal to process its data, its administrators can remove the bot from the server at any time.</p>
-
-<h2>8. Operator access and server removal</h2>
-<p>As the operator of Tetal, Tritrax retains the right to access server-level diagnostic and operational information for the purposes of maintaining service integrity, investigating abuse reports, preventing misuse, debugging issues, and ensuring compliance with these Terms of Service and Discord's applicable policies.</p>
-
-<p>Tritrax reserves the right to remove Tetal from any server at any time, with or without prior notice, where the server or its users are found to be using the bot in a way that violates these Terms of Service, Discord's Terms of Service or Developer Policy, or applicable law. This includes, but is not limited to, using the bot to harass members, circumvent Discord's safety features, or carry out coordinated harmful actions against users.</p>
-
-<p>Server owners may remove the bot from their server at any time by kicking it from the server. Removal stops Tetal from accessing that server through Discord, but does not automatically delete data already stored. Server data deletion requests can be submitted using the contact details in section 12.</p>
-
-<h2>9. Your choices and rights</h2>
-<p>Depending on where you live (including the EU and UK), you may ask what we hold about you, ask us to correct or delete it, object to processing, or ask for a copy. Message and moderation data relates to a specific server, so we may need to involve that server’s staff. To use any of this, contact us (section 12). Server admins can shorten retention, exclude channels, or ask us to delete all their server’s data. You can also complain to your data protection authority. In Romania this is ANSPDCP.</p>
+<h2>9. Your rights</h2>
+<p>Depending on where you live — including the EU, UK and EEA under GDPR — you may have the right to:</p>
+<ul>
+  <li>Access the personal data we hold about you</li>
+  <li>Have inaccurate data corrected</li>
+  <li>Have your data deleted (right to erasure)</li>
+  <li>Restrict or object to certain processing</li>
+  <li>Receive a copy of your data in a portable format</li>
+</ul>
+<p>Because most data is linked to a specific server and its moderation context, some requests will require the involvement of that server's staff. To submit a request, contact us at <a href="mailto:team@tetalbot.com">team@tetalbot.com</a> with your Discord user ID and the server name. We will acknowledge requests within 72 hours and complete them within 30 days. We may ask you to verify your identity before acting on a request.</p>
+<p>Server admins can shorten retention periods, exclude channels from storage, or request full deletion of their server's data by contacting us. When a server removes Tetal, its data is not automatically deleted — a deletion request must be submitted separately.</p>
+<p>You can also complain to your local data protection authority. In Romania this is the <strong>ANSPDCP</strong> (<a href="https://www.dataprotection.ro" target="_blank" rel="noopener">dataprotection.ro</a>). EU/EEA residents may also contact their national supervisory authority.</p>
 
 <h2>10. Security</h2>
-<p>Data is stored in a managed database with restricted access, and the bot checks permissions before it acts. No system is perfectly secure, so we cannot guarantee absolute security.</p>
+<p>Data is stored in a managed PostgreSQL database with restricted access controls. Connections use TLS encryption in transit. Access to production systems is limited to the Tetal operator. We do not store Discord tokens, passwords or payment information.</p>
+<p>No system is perfectly secure. In the event of a security incident involving personal data, we will notify affected parties and Discord as required by applicable law and Discord's Developer Terms.</p>
 
 <h2>11. Children</h2>
-<p>Tetal is for communities that follow Discord’s minimum age rules (13, or higher where local law says so). We do not knowingly collect data from anyone below the age Discord permits. Contact us if you think that has happened.</p>
+<p>Tetal is intended for communities that comply with Discord's minimum age requirements (13 years old, or higher where local law requires). We do not knowingly collect data from anyone below the age Discord permits. If you believe this has occurred, contact us at <a href="mailto:team@tetalbot.com">team@tetalbot.com</a> and we will delete the data promptly.</p>
 
-<h2>12. Contact and changes</h2>
-<p>Questions, privacy requests or data deletion requests: join the <a href="https://discord.gg/5PGx39JyYt">Tetal support server</a>, email <a href="mailto:svozigma@gmail.com">svozigma@gmail.com</a>, or contact the operator on Discord at <strong>_tritrax_</strong>.</p>
-<p>We may update this policy. The date at the top shows the latest version. Using the bot after a change means you accept it.</p>
+<h2>12. Changes to this policy</h2>
+<p>We may update this policy from time to time. The effective date at the top will reflect the latest version. Material changes will be announced in our support server. Continuing to use Tetal after a change means you accept the updated policy.</p>
+
+<h2>13. Contact</h2>
+<p>Privacy requests, data deletion or questions: <a href="mailto:team@tetalbot.com">team@tetalbot.com</a> · Support server: <a href="https://discord.gg/5PGx39JyYt">Tetal support server</a> · Discord: <span class="chip">_tritrax_</span></p>
+
 </body>
 </html>
