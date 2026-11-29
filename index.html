@@ -5,18 +5,35 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10131a">
   <meta name="description" content="TetalBot is an agent-powered Discord bot for moderation, server management and event-driven automations through natural-language requests.">
+  <meta property="og:site_name" content="TetalBot">
+  <meta property="og:title" content="TetalBot — Discord Agent Bot">
+  <meta property="og:description" content="An agent-powered Discord bot for moderation, server management and event-driven automations.">
+  <meta property="og:url" content="https://tetalbot.com/">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://tetalbot.com/">
   <title>TetalBot — AI Moderation &amp; Server Management Discord Bot</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "TetalBot",
-    "applicationCategory": "CommunicationApplication",
-    "applicationSubCategory": "Discord Bot",
-    "url": "https://tetalbot.com/",
-    "description": "An agent-powered Discord bot for moderation, server management and event-driven automations through natural-language requests.",
-    "softwareVersion": "1.22 Beta"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://tetalbot.com/#website",
+        "name": "TetalBot",
+        "alternateName": ["Tetal Bot", "tetalbot.com"],
+        "url": "https://tetalbot.com/"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://tetalbot.com/#software",
+        "name": "TetalBot",
+        "applicationCategory": "CommunicationApplication",
+        "applicationSubCategory": "Discord Bot",
+        "url": "https://tetalbot.com/",
+        "description": "An agent-powered Discord bot for moderation, server management and event-driven automations through natural-language requests.",
+        "softwareVersion": "1.22 Beta"
+      }
+    ]
   }
   </script>
   <style>
